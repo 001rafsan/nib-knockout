@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120a24">
+<title>Nib Knockout 3D</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="board">
+    <div class="pl" id="hudP1"><div class="nm"><b class="arrow">▶</b><span id="p1name">YOU</span></div><div class="sub" id="p1pen"></div></div>
+    <div class="score"><span id="s1">0</span><i>:</i><span id="s2">0</span></div>
+    <div class="pl right" id="hudP2"><div class="nm"><span id="p2name">CPU</span><b class="arrow">◀</b></div><div class="sub" id="p2pen"></div></div>
+  </div>
+  <div class="turnbar"><span id="turnText"></span><span id="roundText">ROUND 1</span></div>
+  <button id="pauseBtn" class="icon-btn" aria-label="Pause">❚❚</button>
+</div>
+<div id="camCtl" class="hidden">
+  <button id="camL" aria-label="Rotate view left">⟲</button>
+  <div id="camDots"><i></i><i></i><i></i><i></i></div>
+  <button id="camR" aria-label="Rotate view right">⟳</button>
+</div>
+<div id="hint" class="hidden">Drag back from your pen, then let go</div>
+<div id="power"></div>
+<div id="banner"></div>
+<div id="popups"></div>
+
+<div class="screen show" id="menu">
+  <div class="coins-pill"><span class="coin"></span><b class="coinVal">0</b></div>
+  <div class="logo"><span class="l1">NIB</span><span class="l2">KNOCKOUT</span><span class="l3">3D</span></div>
+  <p class="tag">Flick your pen. Knock the rival off the table.</p>
+  <button class="btn primary" id="btnCpu">VS CPU</button>
+  <button class="btn" id="btn2p">2 PLAYERS</button>
+  <button class="btn gold" id="btnShop">SHOP</button>
+  <div class="row">
+    <button class="icon-btn big" id="btnSound" aria-label="Sound">🔊</button>
+    <button class="icon-btn big" id="btnMusic" aria-label="Music">🎵</button>
+  </div>
+  <p class="stats" id="statsLine"></p>
+</div>
+
+<div class="screen" id="diff">
+  <h2>Choose difficulty</h2>
+  <button class="btn green" data-diff="easy">EASY <small>+40 coins</small></button>
+  <button class="btn primary" data-diff="medium">MEDIUM <small>+70 coins</small></button>
+  <button class="btn red" data-diff="hard">HARD <small>+120 coins</small></button>
+  <button class="btn ghost" data-back="menu">BACK</button>
+</div>
+
+<div class="screen" id="shop">
+  <div class="shop-head">
+    <button class="icon-btn" data-back="menu">←</button>
+    <h2>Shop</h2>
+    <div class="coins-pill inline"><span class="coin"></span><b class="coinVal">0</b></div>
+  </div>
+  <div class="tabs"><button class="tab active" data-tab="pens">PENS</button><button class="tab" data-tab="tables">TABLES</button></div>
+  <div class="grid" id="shopGrid"></div>
+</div>
+
+<div class="screen" id="pause">
+  <h2>Paused</h2>
+  <button class="btn primary" id="btnResume">RESUME</button>
+  <button class="btn" id="btnRestart">RESTART</button>
+  <button class="btn ghost" id="btnQuit">MAIN MENU</button>
+</div>
+
+<div class="screen" id="result">
+  <h1 id="resTitle">VICTORY!</h1>
+  <div id="resScore">2 - 0</div>
+  <div id="resReward"></div>
+  <button class="btn primary" id="btnRematch">REMATCH</button>
+  <button class="btn ghost" id="btnMenu">MAIN MENU</button>
+</div>
+
+<div id="loading">Loading…</div>
+<script type="module" src="game3d.js"></script>
+</body>
+</html>
