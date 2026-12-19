@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nib Knockout</string>
+    <string name="title_activity_main">Nib Knockout</string>
+    <string name="package_name">com.nibknockout.game</string>
+    <string name="custom_url_scheme">com.nibknockout.game</string>
+</resources>

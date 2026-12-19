@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120a24">
+<title>Nib Knockout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-side" id="hudP1"><span class="hud-name" id="p1name">YOU</span><span class="dots" id="p1dots"></span></div>
+  <div class="hud-mid"><div id="turnText">YOUR TURN</div><div id="roundText">ROUND 1</div></div>
+  <div class="hud-side right" id="hudP2"><span class="dots" id="p2dots"></span><span class="hud-name" id="p2name">CPU</span></div>
+  <button id="pauseBtn" class="icon-btn" aria-label="Pause">❚❚</button>
+</div>
+<div id="hint" class="hidden">Drag back from your pen, then let go</div>
+<div id="banner"></div>
+
+<!-- MENU -->
+<div class="screen show" id="menu">
+  <div class="coins-pill"><span class="coin"></span><b class="coinVal">0</b></div>
+  <div class="logo"><span class="l1">NIB</span><span class="l2">KNOCKOUT</span></div>
+  <p class="tag">Flick your pen. Knock the rival off the table.</p>
+  <button class="btn primary" id="btnCpu">VS CPU</button>
+  <button class="btn" id="btn2p">2 PLAYERS</button>
+  <button class="btn gold" id="btnShop">SHOP</button>
+  <div class="row">
+    <button class="icon-btn big" id="btnSound" aria-label="Sound">🔊</button>
+    <button class="icon-btn big" id="btnMusic" aria-label="Music">🎵</button>
+  </div>
+  <p class="stats" id="statsLine"></p>
+</div>
+
+<!-- DIFFICULTY -->
+<div class="screen" id="diff">
+  <h2>Choose difficulty</h2>
+  <button class="btn green" data-diff="easy">EASY <small>+40 coins</small></button>
+  <button class="btn primary" data-diff="medium">MEDIUM <small>+70 coins</small></button>
+  <button class="btn red" data-diff="hard">HARD <small>+120 coins</small></button>
+  <button class="btn ghost" data-back="menu">BACK</button>
+</div>
+
+<!-- SHOP -->
+<div class="screen" id="shop">
+  <div class="shop-head">
+    <button class="icon-btn" data-back="menu">←</button>
+    <h2>Shop</h2>
+    <div class="coins-pill inline"><span class="coin"></span><b class="coinVal">0</b></div>
+  </div>
+  <div class="tabs"><button class="tab active" data-tab="pens">PENS</button><button class="tab" data-tab="tables">TABLES</button></div>
+  <div class="grid" id="shopGrid"></div>
+</div>
+
+<!-- PAUSE -->
+<div class="screen" id="pause">
+  <h2>Paused</h2>
+  <button class="btn primary" id="btnResume">RESUME</button>
+  <button class="btn" id="btnRestart">RESTART</button>
+  <button class="btn ghost" id="btnQuit">MAIN MENU</button>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="result">
+  <h1 id="resTitle">VICTORY!</h1>
+  <div id="resScore">2 - 0</div>
+  <div id="resReward"></div>
+  <button class="btn primary" id="btnRematch">REMATCH</button>
+  <button class="btn ghost" id="btnMenu">MAIN MENU</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
