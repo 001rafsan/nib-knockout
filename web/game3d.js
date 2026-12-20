@@ -416,7 +416,7 @@ function handleCollisions() {
       Snd.hit(v * heft / 12); if (v > 5) vibrate(Math.round(15 * heft));
       G.shake = Math.min(0.28, v * heft / 40);
       spawnSparks(p, Math.min(30, 5 + v * 2 | 0), v);
-      if (v > 9) popup(['BAM!', 'WHACK!', 'POW!', 'CRACK!'][Math.random() * 4 | 0], p, '');
+      if (v > 9) popup(['Bam!', 'Whack!', 'Pow!', 'Crack!'][Math.random() * 4 | 0], p, '');
     } else {
       const pen = pens[i1 >= 0 ? i1 : i2]; if (!pen) return;
       const v = Math.abs(pen.velocity.y);
@@ -459,13 +459,13 @@ function startMatch(mode, diff) {
   G.skins = [p1, p2]; setupWorld(p1, p2);
   G.scores = [0, 0]; G.round = 1; G.turn = 0;
   showScreen(null); $('hud').classList.remove('hidden'); $('hint').classList.remove('hidden'); $('camCtl').classList.remove('hidden'); updCamDots();
-  $('p1name').textContent = mode === 'cpu' ? 'YOU' : 'P1';
-  $('p2name').textContent = mode === 'cpu' ? 'CPU' : 'P2';
+  $('p1name').textContent = mode === 'cpu' ? 'You' : 'Player 1';
+  $('p2name').textContent = mode === 'cpu' ? 'CPU' : 'Player 2';
   startRound();
 }
 function startRound() {
   resetPens(); G.aim = null; G.slow = 0;
-  banner('ROUND ' + G.round);
+  banner('Round ' + G.round);
   G.state = 'wait'; G.after = { t: 1.1, fn: beginTurn };
   updHUD();
 }
@@ -496,7 +496,7 @@ function endTurn() {
 function roundEnd(w) {
   G.scores[w]++; G.state = 'roundover'; updHUD();
   if (G.mode === '2p' || w === 0) Snd.win(); else Snd.lose();
-  banner(G.mode === 'cpu' ? (w === 0 ? 'NICE HIT!' : 'CPU SCORES') : `P${w + 1} SCORES`);
+  banner(G.mode === 'cpu' ? (w === 0 ? 'Nice hit' : 'CPU scores') : `Player ${w + 1} scores`);
   G.after = { t: 1.9, fn: () => { if (G.scores[w] >= 2) matchEnd(w); else { G.round++; G.turn = 1 - w; startRound(); } } };
 }
 function matchEnd(w) {
@@ -504,13 +504,13 @@ function matchEnd(w) {
   $('hud').classList.add('hidden'); $('hint').classList.add('hidden'); $('camCtl').classList.add('hidden');
   let title, reward;
   if (G.mode === 'cpu') {
-    if (w === 0) { title = 'VICTORY!'; reward = REWARD[G.diff]; save.wins++; Snd.win(); }
-    else { title = 'DEFEAT'; reward = 10; save.losses++; Snd.lose(); }
-  } else { title = `PLAYER ${w + 1} WINS!`; reward = 15; Snd.win(); }
+    if (w === 0) { title = 'Victory'; reward = REWARD[G.diff]; save.wins++; Snd.win(); }
+    else { title = 'Defeat'; reward = 10; save.losses++; Snd.lose(); }
+  } else { title = `Player ${w + 1} wins`; reward = 15; Snd.win(); }
   save.coins += reward; persist();
   setTimeout(() => Snd.coin(), 600);
   $('resTitle').textContent = title;
-  $('resScore').textContent = `${G.scores[0]} - ${G.scores[1]}`;
+  $('resScore').textContent = `${G.scores[0]} – ${G.scores[1]}`;
   $('resReward').innerHTML = `<span class="coin"></span>+${reward}`;
   showScreen('result');
   if (G.auto) console.log('[MATCH OVER]', w, G.scores.join('-'), 't=' + G.time.toFixed(1));
@@ -621,7 +621,7 @@ function popup(text, p, cls) {
 }
 function onFall(b) {
   Snd.fall(); vibrate(70);
-  const bp = b.position; popup('OUT!', new THREE.Vector3(clamp(bp.x, -TW / 2, TW / 2), 0, clamp(bp.z, -TD / 2, TD / 2)), 'out');
+  const bp = b.position; popup('Out', new THREE.Vector3(clamp(bp.x, -TW / 2, TW / 2), 0, clamp(bp.z, -TD / 2, TD / 2)), 'out');
   G.slow = 0.45;                      // short slow-mo, the fall itself stays heavy
 }
 
@@ -763,11 +763,11 @@ function update(dt) {
 // ------------------------------------------------------------------ HUD / UI
 function updHUD() {
   $('s1').textContent = G.scores[0]; $('s2').textContent = G.scores[1];
-  $('roundText').textContent = 'ROUND ' + G.round + (G.mode === 'cpu' ? ' · ' + G.diff.toUpperCase() : '');
+  $('roundText').textContent = 'Round ' + G.round + (G.mode === 'cpu' ? ' · ' + G.diff[0].toUpperCase() + G.diff.slice(1) : '');
   if (G.skins[0]) { $('p1pen').textContent = G.skins[0].name + ' · ' + grams(G.skins[0]); $('p2pen').textContent = G.skins[1].name + ' · ' + grams(G.skins[1]); }
   let t = '';
-  if (G.state === 'aim') t = G.mode === 'cpu' ? 'YOUR TURN' : `PLAYER ${G.turn + 1}'S TURN`;
-  else if (G.state === 'cpu') t = 'CPU IS THINKING…';
+  if (G.state === 'aim') t = G.mode === 'cpu' ? 'Your turn' : `Player ${G.turn + 1}'s turn`;
+  else if (G.state === 'cpu') t = 'CPU is thinking…';
   $('turnText').textContent = t;
   const live = G.state === 'aim' || G.state === 'cpu';
   $('hudP1').classList.toggle('active', live && G.turn === 0);
@@ -840,9 +840,9 @@ function buildShop(tab) {
     if (tab === 'pens') { bar('Weight ' + grams(it), (it.m - 0.6) / 1.2); bar('Length', (it.L - 150) / 110); }
     else bar('Grip', FRIC[it.id] / 0.45);
     const btn = document.createElement('button');
-    if (it.id === eqId) { btn.textContent = 'EQUIPPED'; btn.className = 'on'; }
+    if (it.id === eqId) { btn.textContent = 'Equipped'; btn.className = 'on'; }
     else if (owned.includes(it.id)) {
-      btn.textContent = 'EQUIP'; btn.className = 'eq';
+      btn.textContent = 'Equip'; btn.className = 'eq';
       btn.onclick = () => { Snd.click(); if (tab === 'pens') save.pen = it.id; else save.table = it.id; persist(); afterShop(); };
     } else {
       btn.innerHTML = `<span class="coin"></span>${it.price}`; btn.className = 'buy' + (save.coins < it.price ? ' cant' : '');

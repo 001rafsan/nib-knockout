@@ -1,0 +1,8 @@
+:root{--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--f);background:#f5f5f7;color:#1d1d1f;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:56px 22px 80px}
+.hero{display:flex;align-items:center;gap:18px;margin-bottom:28px}.hero img{width:72px;height:72px;border-radius:17px;box-shadow:0 6px 20px #0002}
+h1{font-size:34px;letter-spacing:-.03em;margin:0}h2{font-size:20px;letter-spacing:-.02em;margin:30px 0 8px}
+.sub{color:#6e6e73;margin:2px 0 0}.card{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 1px 3px #0000000d}
+a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}.pill{display:inline-block;background:#0071e3;color:#fff;padding:10px 20px;border-radius:999px;font-weight:600}
+footer{color:#86868b;font-size:13px;margin-top:40px;text-align:center}

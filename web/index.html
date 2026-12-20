@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#120a24">
+<meta name="theme-color" content="#000000">
 <title>Nib Knockout 3D</title>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
@@ -13,73 +13,106 @@
 <body>
 <canvas id="game"></canvas>
 
+<!-- SVG icon set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2.2v11.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.8" cy="17.6" r="2.6"/><circle cx="16.8" cy="15.4" r="2.6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rotl" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 3.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rotr" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.5 3.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- In-game HUD -->
 <div id="hud" class="hidden">
-  <div class="board">
-    <div class="pl" id="hudP1"><div class="nm"><b class="arrow">▶</b><span id="p1name">YOU</span></div><div class="sub" id="p1pen"></div></div>
-    <div class="score"><span id="s1">0</span><i>:</i><span id="s2">0</span></div>
-    <div class="pl right" id="hudP2"><div class="nm"><span id="p2name">CPU</span><b class="arrow">◀</b></div><div class="sub" id="p2pen"></div></div>
+  <div class="board glass">
+    <div class="pl" id="hudP1"><div class="nm"><b class="arrow"></b><span id="p1name">YOU</span></div><div class="sub" id="p1pen"></div></div>
+    <div class="score"><span id="s1">0</span><i>–</i><span id="s2">0</span></div>
+    <div class="pl right" id="hudP2"><div class="nm"><span id="p2name">CPU</span><b class="arrow"></b></div><div class="sub" id="p2pen"></div></div>
   </div>
-  <div class="turnbar"><span id="turnText"></span><span id="roundText">ROUND 1</span></div>
-  <button id="pauseBtn" class="icon-btn" aria-label="Pause">❚❚</button>
+  <div class="turnbar glass"><span id="turnText"></span><span id="roundText">ROUND 1</span></div>
+  <button id="pauseBtn" class="icon-btn glass" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
 </div>
-<div id="camCtl" class="hidden">
-  <button id="camL" aria-label="Rotate view left">⟲</button>
+<div id="camCtl" class="glass hidden">
+  <button id="camL" aria-label="Rotate view left"><svg><use href="#i-rotl"/></svg></button>
   <div id="camDots"><i></i><i></i><i></i><i></i></div>
-  <button id="camR" aria-label="Rotate view right">⟳</button>
+  <button id="camR" aria-label="Rotate view right"><svg><use href="#i-rotr"/></svg></button>
 </div>
-<div id="hint" class="hidden">Drag back from your pen, then let go</div>
+<div id="hint" class="glass hidden">Drag back from your pen, then let go</div>
 <div id="power"></div>
 <div id="banner"></div>
 <div id="popups"></div>
 
+<!-- Main menu -->
 <div class="screen show" id="menu">
-  <div class="coins-pill"><span class="coin"></span><b class="coinVal">0</b></div>
-  <div class="logo"><span class="l1">NIB</span><span class="l2">KNOCKOUT</span><span class="l3">3D</span></div>
-  <p class="tag">Flick your pen. Knock the rival off the table.</p>
-  <button class="btn primary" id="btnCpu">VS CPU</button>
-  <button class="btn" id="btn2p">2 PLAYERS</button>
-  <button class="btn gold" id="btnShop">SHOP</button>
-  <div class="row">
-    <button class="icon-btn big" id="btnSound" aria-label="Sound">🔊</button>
-    <button class="icon-btn big" id="btnMusic" aria-label="Music">🎵</button>
+  <div class="coins-pill glass"><span class="coin"></span><b class="coinVal">0</b></div>
+  <div class="sheet">
+    <div class="logo"><span class="l1">Nib Knockout</span><span class="l3">3D</span></div>
+    <p class="tag">Flick your pen. Knock the rival off the table.</p>
+    <div class="stack">
+      <button class="btn primary" id="btnCpu">Play vs CPU</button>
+      <button class="btn" id="btn2p">2 Players</button>
+      <button class="btn" id="btnShop">Shop</button>
+    </div>
+    <div class="row">
+      <button class="icon-btn big glass" id="btnSound" aria-label="Sound"><svg><use href="#i-sound"/></svg></button>
+      <button class="icon-btn big glass" id="btnMusic" aria-label="Music"><svg><use href="#i-music"/></svg></button>
+    </div>
+    <p class="stats" id="statsLine"></p>
   </div>
-  <p class="stats" id="statsLine"></p>
 </div>
 
+<!-- Difficulty -->
 <div class="screen" id="diff">
-  <h2>Choose difficulty</h2>
-  <button class="btn green" data-diff="easy">EASY <small>+40 coins</small></button>
-  <button class="btn primary" data-diff="medium">MEDIUM <small>+70 coins</small></button>
-  <button class="btn red" data-diff="hard">HARD <small>+120 coins</small></button>
-  <button class="btn ghost" data-back="menu">BACK</button>
+  <div class="sheet">
+    <div class="nav"><button class="icon-btn glass" data-back="menu" aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Difficulty</h2><span></span></div>
+    <div class="list glass">
+      <button class="row-item" data-diff="easy"><span class="dot g"></span><span class="lbl">Easy</span><span class="rew"><span class="coin"></span>40</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="row-item" data-diff="medium"><span class="dot o"></span><span class="lbl">Medium</span><span class="rew"><span class="coin"></span>70</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="row-item" data-diff="hard"><span class="dot r"></span><span class="lbl">Hard</span><span class="rew"><span class="coin"></span>120</span><svg class="chev"><use href="#i-chev"/></svg></button>
+    </div>
+    <p class="foot">Win a match to earn coins. Spend them in the Shop.</p>
+  </div>
 </div>
 
+<!-- Shop -->
 <div class="screen" id="shop">
   <div class="shop-head">
-    <button class="icon-btn" data-back="menu">←</button>
+    <button class="icon-btn glass" data-back="menu" aria-label="Back"><svg><use href="#i-back"/></svg></button>
     <h2>Shop</h2>
-    <div class="coins-pill inline"><span class="coin"></span><b class="coinVal">0</b></div>
+    <div class="coins-pill glass inline"><span class="coin"></span><b class="coinVal">0</b></div>
   </div>
-  <div class="tabs"><button class="tab active" data-tab="pens">PENS</button><button class="tab" data-tab="tables">TABLES</button></div>
+  <div class="tabs glass"><button class="tab active" data-tab="pens">Pens</button><button class="tab" data-tab="tables">Tables</button></div>
   <div class="grid" id="shopGrid"></div>
 </div>
 
+<!-- Pause -->
 <div class="screen" id="pause">
-  <h2>Paused</h2>
-  <button class="btn primary" id="btnResume">RESUME</button>
-  <button class="btn" id="btnRestart">RESTART</button>
-  <button class="btn ghost" id="btnQuit">MAIN MENU</button>
+  <div class="sheet small">
+    <h2>Paused</h2>
+    <div class="stack">
+      <button class="btn primary" id="btnResume">Resume</button>
+      <button class="btn" id="btnRestart">Restart</button>
+      <button class="btn plain" id="btnQuit">Main Menu</button>
+    </div>
+  </div>
 </div>
 
+<!-- Result -->
 <div class="screen" id="result">
-  <h1 id="resTitle">VICTORY!</h1>
-  <div id="resScore">2 - 0</div>
-  <div id="resReward"></div>
-  <button class="btn primary" id="btnRematch">REMATCH</button>
-  <button class="btn ghost" id="btnMenu">MAIN MENU</button>
+  <div class="sheet small">
+    <h1 id="resTitle">Victory</h1>
+    <div id="resScore">2 – 0</div>
+    <div id="resReward"></div>
+    <div class="stack">
+      <button class="btn primary" id="btnRematch">Rematch</button>
+      <button class="btn plain" id="btnMenu">Main Menu</button>
+    </div>
+  </div>
 </div>
 
-<div id="loading">Loading…</div>
+<div id="loading"><div class="spinner"></div></div>
 <script type="module" src="game3d.js"></script>
 </body>
 </html>
