@@ -1,31 +1,9 @@
-# Nib Knockout 3D
+# R - PenFight
 
-Pen flick kore rival-er pen table theke fele dao. Je age 2 round jitbe, se match jitbe.
-Sob graphics ar sound code diye banano, kono baire-r asset nei.
+[![Download APK v1.1.0](https://img.shields.io/badge/Download_APK-v1.1.0-5B00D6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/001rafsan/nib-knockout/raw/main/releases/R-PenFight-1.1.0.apk)
+[![Live Page](https://img.shields.io/badge/App_Page-Live-10B981?style=for-the-badge)](https://001rafsan.github.io/nib-knockout/)
 
-## Folder
-- `web/index.html` + `web/game3d.js` : 3D game (three.js + Rapier physics)
-- `web/shared.js` : pen/table data, save, synth sound, 2D art (shop preview, table texture)
-- `web/lib/` : three.js ar Rapier-er local copy (offline o Android-e kaj kore)
-- `web/2d/` : purono 2D version
-- `android/` : Capacitor Android project
+A fast, physics-based 3D pen-flick duel game built with Three.js, Rapier physics, and Capacitor Android. Drag back from your pen, release, and knock your rival off the table — solo against CPU (3 difficulties) or local 2-player pass-and-play.
 
-## Physics (Rapier, WASM)
-- Asol rigid body: gravity, friction, bounce, spin, CCD (druto pen ekta arekta-ke bhed kore jay na)
-- Pen kinara theke sotti sotti ulte nichey pore, floor ba table-er paye dhakka khay
-- Table onujayi friction alada: Zen beshi grippy, Frozen Lake khub slippery
-- CPU proti shot-er age lukano ekta physics world-e onek shot try kore (Hard-e 40 ta), tarpor best-ta ney
-- Knockout hole slow-motion, sathe spark, camera shake ar vibration
-
-## Chalano
-```
-npm run serve      # http://localhost:8080
-```
-Note: ES module bebohar kore, tai file:// diye khulle cholbe na. Server lagbe.
-
-## Android APK
-Lagbe: JDK 21 ar Android SDK (platform 37).
-```
-npm run apk
-# android/app/build/outputs/apk/debug/app-debug.apk
-```
+- **No ads · No accounts · Works 100% offline**
+- **Direct APK Download:** [`R-PenFight-1.1.0.apk`](https://github.com/001rafsan/nib-knockout/raw/main/releases/R-PenFight-1.1.0.apk)
