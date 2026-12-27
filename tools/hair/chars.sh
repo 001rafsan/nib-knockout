@@ -1,0 +1,3 @@
+#!/bin/zsh
+# rebuild game characters one at a time after a hair change; waits while anyone else is building: chars.sh id...
+cd "${0:A:h}/../.."; for i in $@; do n=0; while pgrep -f "build_all.sh|build_char.py|optimize.mjs" >/dev/null; do sleep 4; (( ++n > 200 )) && { echo "$i: gave up waiting"; exit 1 }; done; tools/characters/build_all.sh $i 2>&1 | grep -E "ok$|PROBLEM|Error|Traceback|^HAIR" | cut -c1-150; done; echo CHARSDONE

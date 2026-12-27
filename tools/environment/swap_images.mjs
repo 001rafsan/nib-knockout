@@ -1,0 +1,9 @@
+// Replaces textures inside a finished GLB without rebuilding it in Blender: node tools/environment/swap_images.mjs in.glb out.glb name=file.webp ...
+import { readFileSync, writeFileSync } from 'node:fs';
+const [,, src, dst, ...pairs] = process.argv, b = readFileSync(src), jl = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + jl)), bin = b.subarray(20 + jl + 8), want = Object.fromEntries(pairs.map(p => { const i = p.indexOf('='); return [p.slice(0, i), p.slice(i + 1)]; }));
+const swap = new Map(); for (const im of j.images) if (want[im.name]) { swap.set(im.bufferView, readFileSync(want[im.name])); delete want[im.name]; } if (Object.keys(want).length) throw Error('not in the file: ' + Object.keys(want));
+// every range stored in the binary chunk, in order: plain views and meshopt-compressed ones
+const refs = []; j.bufferViews.forEach((v, i) => { const x = v.extensions?.EXT_meshopt_compression; if (x) { if (x.buffer === 0) refs.push([x, null]); } else if (v.buffer === 0) refs.push([v, swap.get(i) ?? null]); });
+refs.sort((p, q) => (p[0].byteOffset ?? 0) - (q[0].byteOffset ?? 0)); const out = []; let at = 0; for (const [r, d] of refs) { const data = d ?? bin.subarray(r.byteOffset ?? 0, (r.byteOffset ?? 0) + r.byteLength); while (at % 16) { out.push(Buffer.alloc(1)); at++; } r.byteOffset = at; r.byteLength = data.length; out.push(data); at += data.length; }
+while (at % 4) { out.push(Buffer.alloc(1)); at++; } j.buffers[0].byteLength = at; let t = Buffer.from(JSON.stringify(j)); if (t.length % 4) t = Buffer.concat([t, Buffer.alloc(4 - t.length % 4, 32)]);
+const h = Buffer.alloc(20); h.write('glTF', 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + t.length + at, 8); h.writeUInt32LE(t.length, 12); h.write('JSON', 16); const k = Buffer.alloc(8); k.writeUInt32LE(at, 0); k.write('BIN\0', 4); writeFileSync(dst, Buffer.concat([h, t, k, ...out])); console.log(dst, b.length, '->', 28 + t.length + at);

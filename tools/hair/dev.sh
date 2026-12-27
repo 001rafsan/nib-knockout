@@ -1,0 +1,3 @@
+#!/bin/zsh
+# dev: rebuild test GLBs (hair + glasses + head) without saving the blends: dev.sh id...
+cd "${0:A:h}/../.."; source tools/blender-env.sh; for i in $@; do blender_run $PWD/tools/hair/build.py -- $i --only $(python3 -c "import re,sys; print(','.join(eval(re.search(r'^HAIR = (\{.*?\})$', open('tools/hair/build.py').read(), re.S|re.M).group(1))['$i']))") --glasses --glb 2>&1 | grep -E "TRIS|^glasses|Error|Traceback|DEV"; done

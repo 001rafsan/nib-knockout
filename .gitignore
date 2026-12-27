@@ -11,3 +11,9 @@ android/capacitor-cordova-android-plugins/build/
 *.jks
 .idea/
 .DS_Store
+dist/
+.vercel
+.env*
+*.log
+__pycache__/
+**/out/
