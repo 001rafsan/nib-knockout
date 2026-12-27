@@ -1,6 +1,6 @@
 {
   "appId": "com.nibknockout.game",
   "appName": "R - PenFight",
-  "webDir": "web",
+  "webDir": "dist",
   "android": { "backgroundColor": "#120a24" }
 }

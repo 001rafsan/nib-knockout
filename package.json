@@ -1,21 +1,28 @@
 {
   "name": "nib-knockout",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Nib Knockout - original pen flicking duel game",
+  "type": "module",
+  "description": "R - PenFight: a cinematic 3D pen-fight story game set in a Bangladeshi school",
   "scripts": {
-    "serve": "npx http-server web -p 8080 -c-1",
-    "sync": "npx cap sync android",
-    "apk": "npx cap sync android && cd android && gradlew.bat assembleDebug"
+    "dev": "vite --port 5178 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5179",
+    "sync": "npm run build && npx cap sync android",
+    "apk": "npm run sync && cd android && gradlew.bat assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "@dimforge/rapier3d-compat": "^0.21.0",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0"
+    "@capacitor/cli": "^9.2.0",
+    "@gltf-transform/cli": "^4.5.1",
+    "vite": "^8.4.5"
   }
 }

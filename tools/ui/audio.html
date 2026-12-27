@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Audio bench</title><style>body{font:14px system-ui;padding:20px}button{margin:3px}</style><div id="b"></div><pre id="o"></pre>
+<script type="module">
+import { audio } from '/src/audio/index.js';
+for (const n of audio.names) { const x = document.createElement('button'); x.textContent = n; x.onclick = () => { audio.unlock(); audio.play(n); }; b.append(x); }
+for (const n of ['title', 'tension', 'fight', 'win', 'lose', 'dream', null]) { const x = document.createElement('button'); x.textContent = 'music ' + n; x.onclick = () => { audio.unlock(); audio.music(n); }; b.append(x); }
+for (const n of ['corridor', 'classroom', 'arena', 'dream', null]) { const x = document.createElement('button'); x.textContent = 'room ' + n; x.onclick = () => { audio.unlock(); audio.ambience(n); }; b.append(x); }
+for (const n of [0, .3, .6, 1]) { const x = document.createElement('button'); x.textContent = 'crowd ' + n; x.onclick = () => { audio.unlock(); audio.crowd(n); }; b.append(x); }
+window.audio = audio; window.ready = true;
+</script>

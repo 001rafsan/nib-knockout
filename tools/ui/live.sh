@@ -1,0 +1,8 @@
+#!/bin/bash
+# Live context: worker start-up, track changes, voices and the shared graph, with an analyser on the output.
+cd "$(dirname "$0")/../.."
+node tools/shot.mjs /package.json tools/ui/out/x.png --log --wait 100 --timeout 120000 \
+ --eval "import('/src/audio/index.js').then(async m=>{const a=window.A=m.audio;a.unlock();const t=performance.now();while(!a.ready)await new Promise(r=>setTimeout(r,50));a.ambience('corridor');a.music('title');const an=window.an=a.engine.ctx.createAnalyser();an.fftSize=8192;a.engine.out.connect(an);const pre=a.engine.ctx.createAnalyser();pre.fftSize=8192;a.engine.master.connect(pre);window.lvl=async s=>{let p=0,z=0;const b=new Float32Array(8192),e=performance.now()+s*1000;while(performance.now()<e){an.getFloatTimeDomainData(b);for(const x of b)p=Math.max(p,Math.abs(x));pre.getFloatTimeDomainData(b);for(const x of b)z=Math.max(z,Math.abs(x));await new Promise(r=>setTimeout(r,60))}return 'out '+p.toFixed(3)+', before the limiter '+z.toFixed(3)};return 'unlocked '+Math.round(performance.now()-t)+'ms'})" \
+ --eval "lvl(5)" --eval "(async()=>{A.music('tension');for(const n of A.names){A.play(n);await new Promise(r=>setTimeout(r,120))}return lvl(3)})()" \
+ --eval "(async()=>{A.ambience('arena');A.music('fight');A.crowd(1);return lvl(8)})()" --eval "(async()=>{const r=await A.say('Oye. Pen fight?',{who:'kabir'});return 'say '+r})()" \
+ --eval "(async()=>{A.crowd(0);A.ambience('dream');A.music('dream');dispatchEvent(new CustomEvent('ui:pause'));const q=await lvl(4);dispatchEvent(new CustomEvent('ui:resume'));A.music(null);A.ambience(null);return [q,await lvl(6),A.engine.tracks.length]})()" --eval "lvl(2)"

@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><script>window.WebSocket=class extends EventTarget{send(){}close(){}}/* no HMR here: other agents edit files all the time */</script><style>body{margin:0;background:#777;overflow:hidden}vite-error-overlay{display:none}canvas{display:block}</style>
+<script type="module">
+// ?f=player&s=hair_a,hair_b&g=glasses_x&views=front,q,side,back&color=1a1210&mode=a2c|test|hash&zoom=1&skin=c68e6b
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'; import { hairMaterial, hairDepthMaterial } from './hairMaterial.js'; const Q = new URLSearchParams(location.search), g = (k, d) => Q.get(k) ?? d;
+const W = innerWidth, H = innerHeight, R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H); document.body.append(R.domElement);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = +g('exp', .95); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.setScissorTest(true);
+const sc = new THREE.Scene(); const pm = new THREE.PMREMGenerator(R); const h = await new HDRLoader().loadAsync('/assets-src/hdri/' + g('hdri', 'school_hall_2k') + '.hdr'); sc.environment = pm.fromEquirectangular(h).texture; sc.environmentIntensity = .75; sc.background = new THREE.Color(0x8f9499);
+const sun = new THREE.DirectionalLight(0xffe2bd, 3.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.bias = -.0004; sun.shadow.normalBias = .004; const c = sun.shadow.camera; c.left = c.bottom = -.35; c.right = c.top = .35; c.near = .1; c.far = 4; sc.add(sun, sun.target);
+const rim = new THREE.DirectionalLight(0xcfe0ff, 1.2); sc.add(rim, rim.target);
+const files = g('f', 'player').split(','), show = g('s', '').split(',').filter(Boolean), gl = g('g', '').split(',').filter(Boolean), views = g('views', 'front,q,side,back').split(','), mode = g('mode', 'a2c'); const cells = []; const stats = {};
+for (const f of files) {
+  const m = (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync((g('built') ? '/models/characters/' : '/tools/hair/out/') + `${f}.glb?${Date.now()}`)).scene; const hairs = [];
+  m.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const top = (() => { let p = o, t = o; while (p && p !== m) { if (/^(hair_|glasses_)/.test(p.name)) t = p; p = p.parent } if (/^(outfit_|shoes)/.test(o.name + o.parent.name)) o.visible = !g('built') || g('cloth') === '1'; o.frustumCulled = false; return t })(); const M = o.material, n = M.name;
+    if (top.name.startsWith('hair_')) { if (!hairs.includes(top)) hairs.push(top); const p = o.material = hairMaterial(M, +('0x' + g('color', '241c17')), { a2c: mode === 'a2c' }); if (n.startsWith('hair_cap')) { o.renderOrder = 1; o.castShadow = false } else { if (g('game', '1') === '1') { p.specularIntensity = .3; p.envMapIntensity = .55; p.normalScale.set(.45, .45); p.anisotropy = .5 /* as src/chars/character.js */ } if (mode === 'hash') { p.alphaHash = true; p.alphaTest = 0 } o.customDepthMaterial = hairDepthMaterial(p) }
+      stats[top.name] = (stats[top.name] || 0) + o.geometry.index.count / 3 }
+    else if (top.name.startsWith('glasses_')) { top.userData.gl = 1; if (n.startsWith('lens_')) { o.castShadow = false } }
+    else if (/^dev_/.test(f) || g('raw', '') === '0') { o.material = new THREE.MeshPhysicalMaterial({ color: '#' + g('skin', 'b98260'), roughness: .52, sheen: .3, sheenColor: new THREE.Color(.4, .15, .1) }) } });
+  if (g('head', '1') === '0') m.traverse(o => { if (o.isMesh && !/hair_|glasses_/.test(o.name + o.parent.name)) o.visible = false });
+  sc.add(m); const list = show.length ? show.map(n => n === 'none' ? null : hairs.find(x => x.name === n || x.name === 'hair_' + n)).filter(x => x !== undefined) : hairs.length ? hairs : [null]; const G = []; m.traverse(x => { if (x.name.startsWith('glasses_') && !x.parent.name.startsWith('glasses_')) G.push(x) });
+  const box = new THREE.Box3(); m.traverse(o => { if (o.isMesh && (g('built') ? /^(eyes|brows)/.test(o.name + o.parent.name) : !/hair_|glasses_/.test(o.name + o.parent.name))) box.expandByObject(o) }); if (g('built')) box.max.y += .125;
+  list.forEach((x, i) => views.forEach((v, j) => cells.push({ m, x, v, G, gi: gl[i % Math.max(1, gl.length)], hairs, top: box.max.y })));
+}
+const cols = +g('cols', views.length), rows = Math.ceil(cells.length / cols), cw = W / cols, ch = H / rows; const cam = new THREE.PerspectiveCamera(+g('fov', 21), cw / ch, .05, 20); const AZ = { front: 0, q: 38, ql: -38, side: 90, sidel: -90, back: 180, qb: 140, top: 15, low: 25 }; const zoom = +g('zoom', 1), dy = +g('dy', 0);
+const all = new Set(cells.map(c => c.m));
+function draw() { cells.forEach((c, k) => { all.forEach(m => m.visible = m === c.m); c.hairs.forEach(x => x.visible = x === c.x); c.G.forEach(x => x.visible = x.name === c.gi); const cx = k % cols * cw, cy = H - (Math.floor(k / cols) + 1) * ch; R.setViewport(cx, cy, cw, ch); R.setScissor(cx, cy, cw, ch);
+    const a = (AZ[c.v] ?? +c.v) * Math.PI / 180, el = (c.v === 'top' ? 50 : c.v === 'low' ? -8 : 7) * Math.PI / 180, t = new THREE.Vector3(0, c.top - .118 + dy, -.02 * 0 + .055), d = 1.0 / zoom; cam.position.set(t.x + Math.sin(a) * Math.cos(el) * d, t.y + Math.sin(el) * d, t.z + Math.cos(a) * Math.cos(el) * d); cam.lookAt(t); cam.updateMatrixWorld();
+    // light rig follows the camera azimuth partly so each view is lit from its side
+    const L = a * .8 + (+g('sun', -50)) * Math.PI / 180; sun.position.set(t.x + Math.sin(L) * 1.4, t.y + 1.2, t.z + Math.cos(L) * 1.4); sun.target.position.copy(t); rim.position.set(t.x + Math.sin(a + 2.6), t.y + .6, t.z + Math.cos(a + 2.6)); rim.target.position.copy(t); R.render(sc, cam) }) }
+draw(); draw(); console.info(JSON.stringify(stats)); window.stats = stats; window.__ready = true;
+</script>

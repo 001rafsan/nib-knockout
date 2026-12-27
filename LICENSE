@@ -4,5 +4,10 @@ This source code is published for viewing only. No permission is granted to copy
 modify, distribute, sublicense or sell this software or its assets, in whole or in
 part, without prior written permission from the copyright holder.
 
-Third-party libraries in web/lib/ (three.js - MIT, Rapier - Apache-2.0) and the
+Third-party libraries in old-game/web/lib/ (three.js - MIT, Rapier - Apache-2.0) and the
 Capacitor runtime remain under their own licenses.
+
+The notice above does not cover material made by others. The game in src/, public/,
+tools/, dev-docs/ and index.html is based on pen-fight-3d by Vivek Mishra
+(https://github.com/vivekmishraishere/pen-fight-3d), whose author keeps all rights to
+that work. Other third-party material is listed in THIRD_PARTY.md under its own terms.

@@ -18,6 +18,6 @@ jobs:
           languages: javascript-typescript
           config: |
             paths-ignore:
-              - web/lib
+              - old-game/web/lib
               - node_modules
       - uses: github/codeql-action/analyze@v3
